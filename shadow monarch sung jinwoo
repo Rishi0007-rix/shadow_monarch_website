@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080914">
+
+<title>SHADOW MONARCH — Sung Jin-Woo Archive</title>
+
+<style>
+:root {
+    --bg: #080914;
+    --panel: #111326;
+    --purple: #9b72ff;
+    --cyan: #70d9ff;
+    --text: #f4f2ff;
+    --muted: #a9a8bd;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(ellipse at 75% 0%, #282052 0, transparent 38%), var(--bg);
+    color: var(--text);
+    font-family: Inter, Segoe UI, Arial, sans-serif;
+    line-height: 1.65;
+}
+
+a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+.wrap {
+    width: min(1120px, 92%);
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #080914df;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #ffffff18;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    gap: 18px;
+}
+
+.brand {
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: white;
+}
+
+.navlinks {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: .88rem;
+}
+
+.navlinks a {
+    color: #d8d5ed;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 82vh;
+    display: grid;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 85px 0;
+}
+
+.hero:after {
+    content: "";
+    position: absolute;
+    width: 540px;
+    height: 540px;
+    border-radius: 50%;
+    right: -90px;
+    top: 10%;
+    background: radial-gradient(circle, #7147d955, transparent 68%);
+    filter: blur(12px);
+}
+
+.kicker {
+    color: var(--cyan);
+    letter-spacing: 4px;
+    font-size: .78rem;
+    font-weight: 800;
+}
+
+.hero h1 {
+    font-size: clamp(3.4rem, 10vw, 7.8rem);
+    line-height: .9;
+    letter-spacing: -5px;
+    margin: 18px 0;
+    text-transform: uppercase;
+    max-width: 850px;
+}
+
+.hero h1 span {
+    color: var(--purple);
+    text-shadow: 0 0 35px #9b72ff66;
+}
+
+.hero p {
+    max-width: 650px;
+    color: #c5c2d8;
+    font-size: 1.1rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 1px solid var(--purple);
+    border-radius: 6px;
+    color: white;
+    margin: 12px 10px 0 0;
+    background: #9b72ff1c;
+}
+
+.btn:hover {
+    background: #9b72ff55;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 76px 0;
+    border-top: 1px solid #ffffff12;
+}
+
+.section-tag {
+    color: var(--cyan);
+    font-size: .75rem;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.1;
+    margin: 8px 0 25px;
+}
+
+.lead {
+    color: #c5c2d8;
+    max-width: 800px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: linear-gradient(145deg, #171a31, #0e1020);
+    border: 1px solid #ffffff16;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 14px 40px #0003;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple);
+}
+
+.card h3 {
+    margin: 0 0 8px;
+    color: #d9caff;
+}
+
+.card p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.stat {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--cyan);
+}
+
+/* TIMELINE */
+
+.timeline {
+    border-left: 2px solid #7656c9;
+    margin: 28px 0 0 8px;
+    padding-left: 24px;
+}
+
+.event {
+    position: relative;
+    margin: 0 0 26px;
+}
+
+.event:before {
+    content: "";
+    position: absolute;
+    left: -32px;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    background: var(--purple);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--purple);
+}
+
+.event h3 {
+    margin: 0;
+    color: #e2d7ff;
+}
+
+.event p {
+    margin: 5px 0;
+    color: var(--muted);
+}
+
+/* FAQ */
+
+details {
+    background: #111326;
+    border: 1px solid #ffffff18;
+    padding: 16px 18px;
+    border-radius: 9px;
+    margin: 10px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #e4d9ff;
+}
+
+.warning {
+    border-left: 3px solid var(--purple);
+    padding: 12px 18px;
+    background: #9b72ff12;
+    color: #d0cce2;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 0;
+    color: var(--muted);
+    text-align: center;
+    border-top: 1px solid #ffffff16;
+    font-size: .9rem;
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+    .nav {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .navlinks {
+        gap: 12px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="wrap nav">
+
+<a class="brand" href="#top">SJM // ARCHIVE</a>
+
+<div class="navlinks">
+<a href="#profile">Profile</a>
+<a href="#journey">Journey</a>
+<a href="#powers">Powers</a>
+<a href="#army">Shadow Army</a>
+<a href="#lore">Lore</a>
+<a href="#faq">FAQ</a>
+</div>
+
+</div>
+</nav>
+
+<header class="hero" id="top">
+
+<div class="wrap">
+
+<div class="kicker">A SOLO LEVELING FAN ARCHIVE</div>
+
+<h1>SUNG<br><span>JIN-WOO</span></h1>
+
+<p>
+From the weakest hunter to the Shadow Monarch.
+Explore the character, his evolution, abilities, allies,
+shadow soldiers and the mythology behind his rise.
+</p>
+
+<a class="btn" href="#profile">ENTER THE ARCHIVE ↓</a>
+<a class="btn" href="#powers">VIEW ABILITIES</a>
+
+<p class="warning">
+Spoiler alert: This fan guide discusses major story developments
+from the wider Solo Leveling story, including late-series lore.
+</p>
+
+</div>
+</header>
+
+<main>
+
+<!-- PROFILE -->
+
+<section id="profile">
+<div class="wrap">
+
+<div class="section-tag">01 / CHARACTER DOSSIER</div>
+
+<h2>The Player Who Broke the Rules</h2>
+
+<p class="lead">
+Sung Jin-Woo is the central protagonist of Solo Leveling,
+the Korean fantasy series created by Chugong.
+He begins as an E-Rank hunter, widely regarded as humanity's
+weakest, but becomes the one person able to grow stronger
+through a mysterious game-like System.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<div class="stat">E-Rank</div>
+<h3>Beginning</h3>
+<p>His original hunter classification, reflecting his extremely low combat ability.</p>
+</div>
+
+<div class="card">
+<div class="stat">PLAYER</div>
+<h3>The System</h3>
+<p>A unique interface grants quests, stats, skills, inventory and the ability to level up.</p>
+</div>
+
+<div class="card">
+<div class="stat">MONARCH</div>
+<h3>Ultimate Identity</h3>
+<p>He inherits the power and position associated with the Shadow Monarch.</p>
+</div>
+
+<div class="card">
+<div class="stat">AHJIN</div>
+<h3>Guild</h3>
+<p>Jin-Woo establishes the Ahjin Guild, with a very small trusted membership.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- JOURNEY -->
+
+<section id="journey">
+<div class="wrap">
+
+<div class="section-tag">02 / EVOLUTION</div>
+
+<h2>His Rise Through the Ranks</h2>
+
+<p class="lead">
+A spoiler-aware overview of the defining stages of Jin-Woo's journey.
+</p>
+
+<div class="timeline">
+
+<div class="event">
+<h3>The Weakest Hunter</h3>
+<p>Jin-Woo risks his life in low-level raids to support his family and pay for his mother's treatment.</p>
+</div>
+
+<div class="event">
+<h3>The Double Dungeon</h3>
+<p>A deadly hidden chamber changes everything. After surviving the ordeal, he becomes the System's sole Player.</p>
+</div>
+
+<div class="event">
+<h3>Daily Quests & Growth</h3>
+<p>Training, quests, dungeon clears and stat allocation let him improve beyond the limits of ordinary hunters.</p>
+</div>
+
+<div class="event">
+<h3>Job Change — Necromancer</h3>
+<p>A special trial reveals his path toward commanding the dead. His class evolves into the Shadow Monarch path.</p>
+</div>
+
+<div class="event">
+<h3>Jeju Island & Global Recognition</h3>
+<p>His strength becomes impossible for the hunter world to ignore after major battles, including the Jeju Island raid.</p>
+</div>
+
+<div class="event">
+<h3>The Shadow Monarch</h3>
+<p>Jin-Woo learns the truth behind the System and the ancient conflict between the Rulers and Monarchs.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- POWERS -->
+
+<section id="powers">
+<div class="wrap">
+
+<div class="section-tag">03 / ABILITY INDEX</div>
+
+<h2>Skills & Powers</h2>
+
+<p class="lead">
+His abilities combine physical enhancement, tactical skills,
+spatial movement and shadow-based magic.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>Shadow Extraction</h3>
+<p>Raises a defeated enemy's shadow as a soldier, when extraction succeeds.</p>
+</div>
+
+<div class="card">
+<h3>Shadow Storage</h3>
+<p>Stores shadow soldiers and can call them into battle when needed.</p>
+</div>
+
+<div class="card">
+<h3>Shadow Exchange</h3>
+<p>Allows rapid movement between locations linked to his shadows.</p>
+</div>
+
+<div class="card">
+<h3>Monarch's Domain</h3>
+<p>Strengthens nearby shadow soldiers within his domain.</p>
+</div>
+
+<div class="card">
+<h3>Ruler's Authority</h3>
+<p>Telekinetic control that lets him move objects without physical contact.</p>
+</div>
+
+<div class="card">
+<h3>Stealth</h3>
+<p>Conceals his presence to approach enemies or avoid detection.</p>
+</div>
+
+<div class="card">
+<h3>Bloodlust</h3>
+<p>Projects overwhelming killing intent that can weaken and intimidate opponents.</p>
+</div>
+
+<div class="card">
+<h3>Physical Enhancement</h3>
+<p>Exceptional strength, speed, durability, reflexes and recovery.</p>
+</div>
+
+<div class="card">
+<h3>Dragon's Fear</h3>
+<p>A fear-inducing roar associated with the overwhelming power of a Monarch.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SHADOW ARMY -->
+
+<section id="army">
+<div class="wrap">
+
+<div class="section-tag">04 / THE SHADOW LEGION</div>
+
+<h2>His Most Recognisable Soldiers</h2>
+
+<p class="lead">
+The army is more than a weapon: its strongest members
+have distinct personalities, histories and roles.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>Igris</h3>
+<p>A noble knight and one of Jin-Woo's earliest named shadows. Known for discipline, loyalty and swordsmanship.</p>
+</div>
+
+<div class="card">
+<h3>Beru</h3>
+<p>The formidable shadow born from the Ant King. Fiercely loyal, fast and exceptionally powerful.</p>
+</div>
+
+<div class="card">
+<h3>Iron</h3>
+<p>A powerful, loud and enthusiastic soldier whose personality contrasts with his intimidating appearance.</p>
+</div>
+
+<div class="card">
+<h3>Tusk</h3>
+<p>A high-level orc shaman whose magic gives the army formidable ranged and area support.</p>
+</div>
+
+<div class="card">
+<h3>Bellion</h3>
+<p>A supreme commander of the Shadow Army, carrying immense authority and combat experience.</p>
+</div>
+
+<div class="card">
+<h3>Kaisel</h3>
+<p>A wyvern shadow used as an aerial mount, providing fast transportation.</p>
+</div>
+
+</div>
+
+<p class="warning" style="margin-top:18px">
+The army contains many more soldiers than those listed here.
+Ranks, names and details vary by point in the story.
+</p>
+
+</div>
+</section>
+
+<!-- LORE -->
+
+<section id="lore">
+<div class="wrap">
+
+<div class="section-tag">05 / WORLD & LORE</div>
+
+<h2>The Forces Behind the System</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>The System</h3>
+<p>A constructed framework that trains Jin-Woo and prepares him to inherit a much greater power.</p>
+</div>
+
+<div class="card">
+<h3>Ashborn</h3>
+<p>The original Shadow Monarch, whose history and decision are central to Jin-Woo's true nature.</p>
+</div>
+
+<div class="card">
+<h3>The Monarchs</h3>
+<p>Ancient beings associated with destruction, each commanding terrifying power and forces.</p>
+</div>
+
+<div class="card">
+<h3>The Rulers</h3>
+<p>Powerful beings on the opposing side of the ancient war, connected to the origin of the conflict.</p>
+</div>
+
+<div class="card">
+<h3>Gates & Dungeons</h3>
+<p>Portals connect the human world to dangerous spaces filled with magical beasts and resources.</p>
+</div>
+
+<div class="card">
+<h3>The Cup of Reincarnation</h3>
+<p>A major artifact tied to the story's altered timeline and the consequences of the final conflict.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- RELATIONSHIPS -->
+
+<section id="relationships">
+<div class="wrap">
+
+<div class="section-tag">06 / PEOPLE AROUND HIM</div>
+
+<h2>Allies, Friends & Family</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Cha Hae-In</h3>
+<p>An exceptionally powerful S-Rank hunter and a central person in Jin-Woo's personal life.</p>
+</div>
+
+<div class="card">
+<h3>Yoo Jin-Ho</h3>
+<p>Jin-Woo's close friend and trusted business partner, known for his loyalty and optimism.</p>
+</div>
+
+<div class="card">
+<h3>Sung Jin-Ah</h3>
+<p>His younger sister, one of the people he works hardest to protect.</p>
+</div>
+
+<div class="card">
+<h3>Park Kyung-Hye</h3>
+<p>His mother, whose illness is a major motivation during his early hunter days.</p>
+</div>
+
+<div class="card">
+<h3>Sung Il-Hwan</h3>
+<p>His father, whose disappearance and later revelations connect to the larger conflict.</p>
+</div>
+
+<div class="card">
+<h3>Go Gun-Hee</h3>
+<p>The respected Hunters Association chairman who recognises Jin-Woo's extraordinary potential.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+
+<section id="faq">
+<div class="wrap">
+
+<div class="section-tag">07 / QUICK ANSWERS</div>
+
+<h2>Frequently Asked Questions</h2>
+
+<details>
+<summary>Is Sung Jin-Woo the strongest hunter?</summary>
+<p>By the later stages of the main story, he surpasses the ordinary hunter ranking system and becomes an overwhelmingly powerful being.</p>
+</details>
+
+<details>
+<summary>Why can only Jin-Woo level up?</summary>
+<p>The System selects him as its sole Player as part of a plan connected to the Shadow Monarch's power.</p>
+</details>
+
+<details>
+<summary>Who is the Shadow Monarch before Jin-Woo?</summary>
+<p>Ashborn is the original Shadow Monarch and a key figure in the history behind Jin-Woo's abilities.</p>
+</details>
+
+<details>
+<summary>Is this an official Solo Leveling website?</summary>
+<p>No. This is an unofficial fan-made reference page and is not affiliated with the creators, publisher, studio or rights holders.</p>
+</details>
+
+</div>
+</section>
+
+<!-- SOURCES -->
+
+<section id="sources">
+<div class="wrap">
+
+<div class="section-tag">08 / FURTHER READING</div>
+
+<h2>Explore the Official World</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Netmarble — Solo Leveling: ARISE</h3>
+<p>Official game character dossiers and series material.</p>
+<a href="https://sololeveling.netmarble.com/" target="_blank" rel="noopener">Visit official site ↗</a>
+</div>
+
+<div class="card">
+<h3>Netmarble — Solo Leveling: KARMA</h3>
+<p>Official character and story information, including the Shadow Monarch.</p>
+<a href="https://sololeveling-karma.netmarble.com/en/info" target="_blank" rel="noopener">Visit official site ↗</a>
+</div>
+
+<div class="card">
+<h3>Crunchyroll</h3>
+<p>Anime trailers, news and streaming information where available.</p>
+<a href="https://www.crunchyroll.com/" target="_blank" rel="noopener">Visit Crunchyroll ↗</a>
+</div>
+
+</div>
+
+<p class="warning" style="margin-top:20px">
+Fan-made educational reference. Solo Leveling, its characters
+and related artwork are the property of their respective rights holders.
+No official affiliation is claimed.
+</p>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+SHADOW MONARCH ARCHIVE · Unofficial fan-made website · For the love of Solo Leveling
+</div>
+</footer>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
