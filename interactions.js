@@ -11,7 +11,9 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const toast = (message) => { const el=$("#toast"); el.textContent=message; el.classList.add("show"); clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>el.classList.remove("show"),2600); };
 
-$("#enterBtn").addEventListener("click",()=>{$("#intro").classList.add("hidden");toast("[SYSTEM] Welcome, Player.");});
+$("#enterBtn").addEventListener("click",()=>{
+    playAriseVoice();
+    $("#intro").classList.add("hidden");toast("[SYSTEM] Welcome, Player.");});
 window.addEventListener("load",()=>setTimeout(()=>$("#intro").classList.add("hidden"),6500));
 
 // Cursor glow and subtle image parallax
