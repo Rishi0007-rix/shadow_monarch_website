@@ -23,7 +23,19 @@ let recruited=JSON.parse(localStorage.getItem("shadowArmy")||"[]");
 function renderArmy(){ $("#armyCount").textContent=recruited.length;$("#collectionList").textContent=recruited.length?recruited.join("  ✦  "):"No shadows recruited yet. Choose a soldier and press ARISE."; }
 renderArmy();
 function recruit(name){if(recruited.includes(name)){toast(`[SYSTEM] ${name} already serves the Monarch.`);return;}recruited.push(name);localStorage.setItem("shadowArmy",JSON.stringify(recruited));renderArmy();showModal("SHADOW EXTRACTED",`${name} has joined your Shadow Army. Your command grows stronger.`);}
-$("#extractBtn").addEventListener("click",()=>recruit(selected.dataset.name));
+function playAriseVoice() {
+    const voice = new SpeechSynthesisUtterance("ARISE!");
+    voice.pitch = 0.55;
+    voice.rate = 0.75;
+    voice.volume = 1;
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(voice);
+}
+$("#extractBtn").addEventListener("click",()=>{
+    playAriseVoice();
+    recruit(selected.dataset.name);
+});("click",()=>recruit(selected.dataset.name));
 $("#ariseBtn").addEventListener("click",()=>{const next=soldierCards.find(c=>!recruited.includes(c.dataset.name));if(next){selectSoldier(next);recruit(next.dataset.name);}else showModal("THE ARMY ANSWERS","All featured shadows have already joined your collection.");});
 
 function showModal(title,message){$("#modalTitle").textContent=title;$("#modalText").textContent=message;$("#modal").classList.add("open");}
@@ -45,3 +57,18 @@ $("#compareOne").addEventListener("change",updateCompare);$("#compareTwo").addEv
 
 // Sound is opt-in; place your own licensed/royalty-free ambient track at audio/ambient.mp3.
 const audio=$("#bgAudio");$("#soundBtn").addEventListener("click",async()=>{if(audio.paused){try{await audio.play();$("#soundBtn").innerHTML="♫ <span>SOUND ON</span>";toast("Ambient audio enabled.");}catch(e){toast("Add your own audio file at audio/ambient.mp3 first.");}}else{audio.pause();$("#soundBtn").innerHTML="♫ <span>SOUND OFF</span>";}});
+function playAriseVoice() {
+    const speech = new SpeechSynthesisUtterance("ARISE!");
+
+    speech.pitch = 0.55;
+    speech.rate = 0.75;
+    speech.volume = 1;
+
+    const voices = speechSynthesis.getVoices();
+    const voice = voices.find(v => /male/i.test(v.name));
+s
+    if (voice) speech.voice = voice;
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(speech);
+}
