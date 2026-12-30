@@ -45,7 +45,10 @@ $("#extractBtn").addEventListener("click",()=>{
     playAriseVoice();
     recruit(selected.dataset.name);
 });("click",()=>recruit(selected.dataset.name));
-$("#ariseBtn").addEventListener("click",()=>{const next=soldierCards.find(c=>!recruited.includes(c.dataset.name));if(next){selectSoldier(next);recruit(next.dataset.name);}else showModal("THE ARMY ANSWERS","All featured shadows have already joined your collection.");});
+
+$("#ariseBtn").addEventListener("click",()=>{
+    playAriseVoice();
+    const next=soldierCards.find(c=>!recruited.includes(c.dataset.name));if(next){selectSoldier(next);recruit(next.dataset.name);}else showModal("THE ARMY ANSWERS","All featured shadows have already joined your collection.");});
 
 function showModal(title,message){$("#modalTitle").textContent=title;$("#modalText").textContent=message;$("#modal").classList.add("open");}
 $("#modalClose").addEventListener("click",()=>$("#modal").classList.remove("open"));$("#modalOk").addEventListener("click",()=>$("#modal").classList.remove("open"));$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")$("#modal").classList.remove("open");});
