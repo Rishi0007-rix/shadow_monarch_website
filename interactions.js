@@ -1,3 +1,12 @@
+function playAriseVoice() {
+    const speech = new SpeechSynthesisUtterance("ARISE!");
+    speech.pitch = 0.55;
+    speech.rate = 0.75;
+    speech.volume = 1;
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(speech);
+}
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const toast = (message) => { const el=$("#toast"); el.textContent=message; el.classList.add("show"); clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>el.classList.remove("show"),2600); };
