@@ -81,3 +81,18 @@ s
     speechSynthesis.cancel();
     speechSynthesis.speak(speech);
 }
+const extractButton = $("#extractBtn");
+
+if (extractButton) {
+    extractButton.addEventListener("click", () => {
+        const soldierName = extractButton.dataset.soldier;
+
+        if (!soldierName) {
+            toast("Select a shadow first!");
+            return;
+        }
+
+        playAriseVoice();
+        recruit(soldierName);
+    });
+}
